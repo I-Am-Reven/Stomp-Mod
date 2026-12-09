@@ -138,7 +138,7 @@ def xl_engine():
 
 def menu_xl(l6ia_bytes, log=print):
     xl_engine()
-        # HXtra boot splash: Stomp -> HX Stomp XL 3.80.0
+    # HXtra boot splash: Stomp -> HX Stomp XL 3.80.0
     splash.FLAG = 'HX_SPLASH'
 
     splash.NAME_SITE = 0x28e2b0d8
