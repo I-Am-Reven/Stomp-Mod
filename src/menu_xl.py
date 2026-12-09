@@ -156,7 +156,8 @@ def menu_xl(l6ia_bytes, log=print):
     for name, idx in pm.ICONS.items():
         if names[idx] != name.encode():
             raise SystemExit(f'menu_xl: image {idx:#x} is {names[idx]!r}, not {name}')
-        entries, on = pm.menu_entries(
+
+    entries, on = pm.menu_entries(
         lambda n: pa.get_entry_swapped(l6ia_bytes, n),
         mods=[section(), splash],
         env=os.environ,
