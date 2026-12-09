@@ -21,7 +21,7 @@ import features                             # noqa: E402
 import patch_amp as pa                      # noqa: E402
 import patch_menu as pm                     # noqa: E402
 import l6ia                                 # noqa: E402
-
+import features.splash as splash            # noqa: E402
 # --- the engine's constants, Stomp -> XL (MENU_XL_MAP.md sections 1..5)
 XL = dict(
     STOCK_BASE=0x28d92230,
@@ -138,6 +138,19 @@ def xl_engine():
 
 def menu_xl(l6ia_bytes, log=print):
     xl_engine()
+        # HXtra boot splash: Stomp -> HX Stomp XL 3.80.0
+    splash.FLAG = 'HX_SPLASH'
+
+    splash.NAME_SITE = 0x28e2b0d8
+    splash.TEXT_SITE = 0x28e2b0f8
+    splash.VERSION_LITERAL = 0x28d950e8
+
+    splash.RENDER_FN = 0x28dbab9c
+    splash.TEXT_BUF = 0x2811eec0
+
+    splash.TEXT_COLOUR_LITERAL = 0x28d950f0
+    splash.FONT_SITE = 0x28d94fe6
+    splash.FONT_NAME_LITERAL = 0x28dba6bc
     import image_store
     names = image_store.names(pa.get_entry_swapped(l6ia_bytes, 7))
     for name, idx in pm.ICONS.items():
