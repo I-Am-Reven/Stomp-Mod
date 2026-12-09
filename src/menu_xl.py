@@ -156,8 +156,13 @@ def menu_xl(l6ia_bytes, log=print):
     for name, idx in pm.ICONS.items():
         if names[idx] != name.encode():
             raise SystemExit(f'menu_xl: image {idx:#x} is {names[idx]!r}, not {name}')
-    entries, on = pm.menu_entries(lambda n: pa.get_entry_swapped(l6ia_bytes, n), mods=[section()], env={}, ids=IDS,
-                                  virtual=PACKING)
+        entries, on = pm.menu_entries(
+        lambda n: pa.get_entry_swapped(l6ia_bytes, n),
+        mods=[section(), splash],
+        env=os.environ,
+        ids=IDS,
+        virtual=PACKING
+    )
     new, _, _ = l6ia.rebuild_archive(l6ia_bytes, entries)
     log(f'[+] menu: section "{TITLE}" ({", ".join(s.key for s in SETTINGS)}), entries {sorted(entries)}')
     return new
